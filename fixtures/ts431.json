@@ -1,0 +1,38 @@
+{
+    "POST /cgi-bin/authLogin.cgi": {
+        "headers": {
+            "content-type": "text/xml"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<QDocRoot version=\"1.0\">\n<authPassed><![CDATA[1]]></authPassed>\n<authSid><![CDATA[sample1]]></authSid>\n<isAdmin><![CDATA[1]]></isAdmin>\n</QDocRoot>"
+    },
+    "GET /cgi-bin/management/manaRequest.cgi?subfunc=sysinfo&hd=no&multicpu=1&sid=sample1": {
+        "headers": {
+            "content-type": "text/xml"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<QDocRoot version=\"1.0\">\n<authPassed><![CDATA[1]]></authPassed>\n<model><modelName><![CDATA[TS-X]]></modelName>\n<displayModelName><![CDATA[TS-431]]></displayModelName>\n</model>\n<firmware><version><![CDATA[4.3.6]]></version>\n<build><![CDATA[20240101]]></build>\n</firmware>\n<hostname><![CDATA[nas01]]></hostname>\n<func><name><![CDATA[S_MENU_40]]></name>\n<ownContent><root><cpu_usage><![CDATA[12.5 %]]></cpu_usage>\n<total_memory><![CDATA[500.0]]></total_memory>\n<free_memory><![CDATA[200.0]]></free_memory>\n<nic_cnt><![CDATA[2]]></nic_cnt>\n<eth_status1><![CDATA[1]]></eth_status1>\n<eth_max_speed1><![CDATA[1000]]></eth_max_speed1>\n<eth_status2><![CDATA[0]]></eth_status2>\n<eth_max_speed2><![CDATA[1000]]></eth_max_speed2>\n<uptime_day><![CDATA[2]]></uptime_day>\n<uptime_hour><![CDATA[3]]></uptime_hour>\n<uptime_min><![CDATA[4]]></uptime_min>\n<uptime_sec><![CDATA[5]]></uptime_sec>\n<sys_tempc><![CDATA[41]]></sys_tempc>\n<SysTempWarnT><![CDATA[57]]></SysTempWarnT>\n<SysTempErrT><![CDATA[70]]></SysTempErrT>\n<sysfan_count><![CDATA[1]]></sysfan_count>\n<sysfan1><![CDATA[780]]></sysfan1>\n<sysfan1_stat><![CDATA[0]]></sysfan1_stat>\n<serial_number><![CDATA[SYNQ431]]></serial_number>\n<server_name><![CDATA[nas01 <backup> & co]]></server_name>\n</root>\n</ownContent>\n</func>\n</QDocRoot>"
+    },
+    "GET /cgi-bin/management/manaRequest.cgi?subfunc=sysinfo&sysHealth=1&sid=sample1": {
+        "headers": {
+            "content-type": "text/xml"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<QDocRoot version=\"1.0\">\n<authPassed><![CDATA[1]]></authPassed>\n<model><modelName><![CDATA[TS-X]]></modelName>\n<displayModelName><![CDATA[TS-431]]></displayModelName>\n</model>\n<firmware><version><![CDATA[4.3.6]]></version>\n<build><![CDATA[20240101]]></build>\n</firmware>\n<hostname><![CDATA[nas01]]></hostname>\n<func><name><![CDATA[S_MENU_40]]></name>\n<ownContent><sysHealth><status><![CDATA[good]]></status>\n</sysHealth>\n</ownContent>\n</func>\n</QDocRoot>"
+    },
+    "GET /cgi-bin/disk/qsmart.cgi?func=all_hd_data&sid=sample1": {
+        "headers": {
+            "content-type": "text/xml"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<QDocRoot version=\"1.0\">\n<authPassed><![CDATA[1]]></authPassed>\n<model><modelName><![CDATA[TS-X]]></modelName>\n<displayModelName><![CDATA[TS-431]]></displayModelName>\n</model>\n<firmware><version><![CDATA[4.3.6]]></version>\n<build><![CDATA[20240101]]></build>\n</firmware>\n<hostname><![CDATA[nas01]]></hostname>\n<HDTempWarnT><![CDATA[55]]></HDTempWarnT>\n<HDTempErrT><![CDATA[60]]></HDTempErrT>\n<Disk_Info><entry><Disk_Status><![CDATA[0]]></Disk_Status>\n<HDNo><![CDATA[1]]></HDNo>\n<io_health><![CDATA[OK]]></io_health>\n<Health><![CDATA[OK]]></Health>\n<Capacity><![CDATA[3.64 TB]]></Capacity>\n<Temperature><oC><![CDATA[35]]></oC>\n<oF><![CDATA[95]]></oF>\n</Temperature>\n<Model><![CDATA[EXAMPLE 4TB]]></Model>\n<Serial><![CDATA[SYND1]]></Serial>\n<FirmVersion><![CDATA[1.0]]></FirmVersion>\n</entry>\n<entry><Disk_Status><![CDATA[0]]></Disk_Status>\n<HDNo><![CDATA[2]]></HDNo>\n<io_health><![CDATA[OK]]></io_health>\n<Health><![CDATA[OK]]></Health>\n<Capacity><![CDATA[3.64 TB]]></Capacity>\n<Temperature><oC><![CDATA[35]]></oC>\n<oF><![CDATA[95]]></oF>\n</Temperature>\n<Model><![CDATA[EXAMPLE 4TB]]></Model>\n<Serial><![CDATA[SYND2]]></Serial>\n<FirmVersion><![CDATA[1.0]]></FirmVersion>\n</entry>\n<entry><Disk_Status><![CDATA[0]]></Disk_Status>\n<HDNo><![CDATA[3]]></HDNo>\n<io_health><![CDATA[OK]]></io_health>\n<Health><![CDATA[OK]]></Health>\n<Capacity><![CDATA[3.64 TB]]></Capacity>\n<Temperature><oC><![CDATA[35]]></oC>\n<oF><![CDATA[95]]></oF>\n</Temperature>\n<Model><![CDATA[EXAMPLE 4TB]]></Model>\n<Serial><![CDATA[SYND3]]></Serial>\n<FirmVersion><![CDATA[1.0]]></FirmVersion>\n</entry>\n<entry><Disk_Status><![CDATA[-5]]></Disk_Status>\n<HDNo><![CDATA[4]]></HDNo>\n<io_health><![CDATA[Abnormal]]></io_health>\n<Health><![CDATA[Abnormal]]></Health>\n<Capacity><![CDATA[3.64 TB]]></Capacity>\n<Temperature><oC><![CDATA[]]></oC>\n<oF><![CDATA[95]]></oF>\n</Temperature>\n<Model></Model>\n<Serial></Serial>\n<FirmVersion><![CDATA[1.0]]></FirmVersion>\n</entry>\n</Disk_Info>\n</QDocRoot>"
+    },
+    "GET /cgi-bin/management/chartReq.cgi?chart_func=disk_usage&disk_select=all&include=all&sid=sample1": {
+        "headers": {
+            "content-type": "text/xml"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<QDocRoot version=\"1.0\">\n<authPassed><![CDATA[1]]></authPassed>\n<model><modelName><![CDATA[TS-X]]></modelName>\n<displayModelName><![CDATA[TS-431]]></displayModelName>\n</model>\n<firmware><version><![CDATA[4.3.6]]></version>\n<build><![CDATA[20240101]]></build>\n</firmware>\n<hostname><![CDATA[nas01]]></hostname>\n<volumeList><volume><volumeStat><![CDATA[raid5]]></volumeStat>\n<volumeDisks><![CDATA[ 1,2,3]]></volumeDisks>\n<volumeStatus><![CDATA[0]]></volumeStatus>\n<Progress><![CDATA[100]]></Progress>\n<volumeValue><![CDATA[1]]></volumeValue>\n<volumeLabel><![CDATA[DataVol1]]></volumeLabel>\n</volume>\n</volumeList>\n<volumeUseList><volumeUse><volumeValue><![CDATA[1]]></volumeValue>\n<total_size><![CDATA[8000000000000]]></total_size>\n<free_size><![CDATA[2000000000000]]></free_size>\n<folder_element><sharename><![CDATA[Backups]]></sharename>\n<used_size><![CDATA[4096]]></used_size>\n</folder_element>\n</volumeUse>\n<volumeUse><volumeValue><![CDATA[2]]></volumeValue>\n<total_size><![CDATA[0]]></total_size>\n<free_size><![CDATA[0]]></free_size>\n<folder_element><sharename><![CDATA[Backups]]></sharename>\n<used_size><![CDATA[4096]]></used_size>\n</folder_element>\n</volumeUse>\n</volumeUseList>\n</QDocRoot>"
+    },
+    "GET /cgi-bin/authLogout.cgi?sid=sample1": {
+        "headers": {
+            "content-type": "text/xml"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<QDocRoot version=\"1.0\">\n<authPassed><![CDATA[0]]></authPassed>\n</QDocRoot>"
+    }
+}

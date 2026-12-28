@@ -1,0 +1,44 @@
+{
+    "format": 1,
+    "id": "qnap-nas",
+    "name": "QNAP NAS (QTS)",
+    "version": "0.1.0",
+    "publisher": "proxmotion-devs",
+    "api": "1.0",
+    "namespace": "Proxmotion\\QnapNas",
+    "description": {
+        "en": "Read-only health, disks, volumes, temperatures and fans of QNAP NAS devices, for example the ones that hold backups.",
+        "tr": "QNAP NAS aygıtlarının (örneğin yedeklerin durduğu NAS'ların) sağlığı, diskleri, birimleri, sıcaklıkları ve fanları; salt okunur."
+    },
+    "category": "storage",
+    "notes": {
+        "en": "First version: system health, SMART state and temperature of the disks, state and space of the volumes, processor, memory, temperatures, fans, power supplies and network ports.",
+        "tr": "İlk sürüm: sistem sağlığı, disklerin SMART durumu ve sıcaklığı, birimlerin durumu ve alanı, işlemci, bellek, sıcaklıklar, fanlar, güç kaynakları ve ağ bağlantıları."
+    },
+    "panel": ">=1.1.0 <2.0.0",
+    "dependencies": {},
+    "connection": {
+        "scheme": "https",
+        "port": 443,
+        "auth": "custom"
+    },
+    "requests": [
+        "POST /cgi-bin/authLogin.cgi",
+        "GET /cgi-bin/authLogout.cgi?sid=*",
+        "GET /cgi-bin/management/manaRequest.cgi?subfunc=sysinfo&hd=no&multicpu=1&sid=*",
+        "GET /cgi-bin/management/manaRequest.cgi?subfunc=sysinfo&sysHealth=1&sid=*",
+        "GET /cgi-bin/management/chartReq.cgi?chart_func=disk_usage&disk_select=all&include=all&sid=*",
+        "GET /cgi-bin/disk/qsmart.cgi?func=all_hd_data&sid=*"
+    ],
+    "settings": [
+        {
+            "key": "volume_warning_percent",
+            "type": "number",
+            "label": { "en": "Warn when a volume is this full (%)", "tr": "Birim şu kadar dolunca uyar (%)" },
+            "required": false,
+            "default": 90
+        }
+    ],
+    "interval_seconds": 300,
+    "timeout_seconds": 120
+}

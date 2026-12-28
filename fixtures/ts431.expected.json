@@ -1,0 +1,187 @@
+{
+    "device": {
+        "vendor": "QNAP",
+        "model": "TS-431",
+        "serial": "SYNQ431",
+        "firmware": "4.3.6 20240101",
+        "name": "nas01 <backup> & co"
+    },
+    "components": [
+        {
+            "kind": "disk",
+            "id": "disk-1",
+            "label": "Disk 1",
+            "health": "ok",
+            "details": {
+                "Bay": "1",
+                "Model": "EXAMPLE 4TB",
+                "Serial number": "SYND1",
+                "Firmware": "1.0",
+                "Capacity": "3.64 TB",
+                "SMART state": "OK",
+                "Input and output": "OK"
+            },
+            "problem": null
+        },
+        {
+            "kind": "disk",
+            "id": "disk-2",
+            "label": "Disk 2",
+            "health": "ok",
+            "details": {
+                "Bay": "2",
+                "Model": "EXAMPLE 4TB",
+                "Serial number": "SYND2",
+                "Firmware": "1.0",
+                "Capacity": "3.64 TB",
+                "SMART state": "OK",
+                "Input and output": "OK"
+            },
+            "problem": null
+        },
+        {
+            "kind": "disk",
+            "id": "disk-3",
+            "label": "Disk 3",
+            "health": "ok",
+            "details": {
+                "Bay": "3",
+                "Model": "EXAMPLE 4TB",
+                "Serial number": "SYND3",
+                "Firmware": "1.0",
+                "Capacity": "3.64 TB",
+                "SMART state": "OK",
+                "Input and output": "OK"
+            },
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "fan-1",
+            "label": "Fan 1",
+            "health": "ok",
+            "details": [],
+            "problem": null
+        },
+        {
+            "kind": "network",
+            "id": "port-1",
+            "label": "Network port 1",
+            "health": "ok",
+            "details": {
+                "Speed (Mbit/s)": 1000
+            },
+            "problem": null
+        },
+        {
+            "kind": "system",
+            "id": "system",
+            "label": "System",
+            "health": "ok",
+            "details": {
+                "Reported state": "good"
+            },
+            "problem": null
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-system",
+            "label": "System temperature",
+            "health": "ok",
+            "details": [],
+            "problem": null
+        },
+        {
+            "kind": "volume",
+            "id": "volume-1",
+            "label": "DataVol1",
+            "health": "ok",
+            "details": {
+                "RAID": "raid5",
+                "Disks": "1,2,3",
+                "State code": "0"
+            },
+            "problem": null
+        }
+    ],
+    "metrics": [
+        {
+            "key": "cpu.used_percent",
+            "label": "Processor use",
+            "value": 12.5,
+            "unit": "percent",
+            "component": null
+        },
+        {
+            "key": "disk-1.celsius",
+            "label": "Disk 1 temperature",
+            "value": 35,
+            "unit": "celsius",
+            "component": "disk-1"
+        },
+        {
+            "key": "disk-2.celsius",
+            "label": "Disk 2 temperature",
+            "value": 35,
+            "unit": "celsius",
+            "component": "disk-2"
+        },
+        {
+            "key": "disk-3.celsius",
+            "label": "Disk 3 temperature",
+            "value": 35,
+            "unit": "celsius",
+            "component": "disk-3"
+        },
+        {
+            "key": "fan-1.rpm",
+            "label": "Fan 1",
+            "value": 780,
+            "unit": "rpm",
+            "component": "fan-1"
+        },
+        {
+            "key": "memory.used_percent",
+            "label": "Memory use",
+            "value": 60,
+            "unit": "percent",
+            "component": null
+        },
+        {
+            "key": "system.uptime",
+            "label": "Uptime",
+            "value": 183845,
+            "unit": "seconds",
+            "component": null
+        },
+        {
+            "key": "temp-system.celsius",
+            "label": "System temperature",
+            "value": 41,
+            "unit": "celsius",
+            "component": "temp-system"
+        },
+        {
+            "key": "volume-1.free_bytes",
+            "label": "Volume 1 free",
+            "value": 2000000000000,
+            "unit": "bytes",
+            "component": "volume-1"
+        },
+        {
+            "key": "volume-1.used_bytes",
+            "label": "Volume 1 used",
+            "value": 6000000000000,
+            "unit": "bytes",
+            "component": "volume-1"
+        },
+        {
+            "key": "volume-1.used_percent",
+            "label": "Volume 1 use",
+            "value": 75,
+            "unit": "percent",
+            "component": "volume-1"
+        }
+    ],
+    "state": {}
+}

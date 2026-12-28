@@ -4,7 +4,7 @@
 
 Link an optional NAS record to a site, responsible administrators and one or more Proxmox storage destinations. Use stable identifiers so a renamed share or node retains its history. A shared NAS counts once across nodes. Keep the module independently versioned and allow the core panel to work when it is disabled.
 
-Start with read-only polling on a private management network. Prefer SNMPv3 with authentication and privacy where supported. Check the device MIB and supported vendor interfaces before enabling each metric. Keep credentials encrypted and out of logs and browser responses. No SSH, public NAS exposure, storage changes or automatic repairs.
+Start with read-only polling of the web interface over HTTPS on a private management network. SNMP is left out: extensions of the panel speak only HTTP. Check the device MIB and supported vendor interfaces before enabling each metric. Keep credentials encrypted and out of logs and browser responses. No SSH, public NAS exposure, storage changes or automatic repairs.
 
 ## Staff view
 

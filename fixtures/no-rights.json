@@ -1,0 +1,38 @@
+{
+    "POST /cgi-bin/authLogin.cgi": {
+        "headers": {
+            "content-type": "text/xml"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<QDocRoot version=\"1.0\">\n<authPassed><![CDATA[1]]></authPassed>\n<authSid><![CDATA[sample4]]></authSid>\n<isAdmin><![CDATA[1]]></isAdmin>\n</QDocRoot>"
+    },
+    "GET /cgi-bin/management/manaRequest.cgi?subfunc=sysinfo&hd=no&multicpu=1&sid=sample4": {
+        "headers": {
+            "content-type": "text/xml"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<QDocRoot version=\"1.0\">\n<authPassed><![CDATA[0]]></authPassed>\n</QDocRoot>"
+    },
+    "GET /cgi-bin/management/manaRequest.cgi?subfunc=sysinfo&sysHealth=1&sid=sample4": {
+        "headers": {
+            "content-type": "text/xml"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<QDocRoot version=\"1.0\">\n<authPassed><![CDATA[0]]></authPassed>\n</QDocRoot>"
+    },
+    "GET /cgi-bin/disk/qsmart.cgi?func=all_hd_data&sid=sample4": {
+        "headers": {
+            "content-type": "text/xml"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<QDocRoot version=\"1.0\">\n<authPassed><![CDATA[0]]></authPassed>\n</QDocRoot>"
+    },
+    "GET /cgi-bin/management/chartReq.cgi?chart_func=disk_usage&disk_select=all&include=all&sid=sample4": {
+        "headers": {
+            "content-type": "text/xml"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<QDocRoot version=\"1.0\">\n<authPassed><![CDATA[0]]></authPassed>\n</QDocRoot>"
+    },
+    "GET /cgi-bin/authLogout.cgi?sid=sample4": {
+        "headers": {
+            "content-type": "text/xml"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<QDocRoot version=\"1.0\">\n<authPassed><![CDATA[0]]></authPassed>\n</QDocRoot>"
+    }
+}
