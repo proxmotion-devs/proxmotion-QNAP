@@ -67,7 +67,7 @@
             "label": "Adapter 1",
             "health": "ok",
             "details": {
-                "Speed (Mbit/s)": 10000
+                "Highest speed (Mbit/s)": 10000
             },
             "problem": null
         },
@@ -252,7 +252,8 @@
                 "System health": "Read",
                 "Disks": "Read",
                 "Volumes": "Read",
-                "Storage pools": "Read"
+                "Storage pools": "Read",
+                "Network ports": "Not offered by this QTS"
             },
             "problem": null
         }

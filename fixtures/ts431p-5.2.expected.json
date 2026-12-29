@@ -182,11 +182,12 @@
             "kind": "network",
             "id": "port-1",
             "label": "Adapter 1",
-            "health": "ok",
+            "health": "warning",
             "details": {
-                "Speed (Mbit/s)": 1000
+                "Speed (Mbit/s)": 100,
+                "Highest speed (Mbit/s)": 1000
             },
-            "problem": null
+            "problem": "The port is connected below 1000 Mbit/s although it can do more. Check the cable and the switch port."
         },
         {
             "kind": "disk",
@@ -308,7 +309,8 @@
                 "System health": "Read",
                 "Disks": "Read",
                 "Volumes": "Read",
-                "Storage pools": "Read"
+                "Storage pools": "Read",
+                "Network ports": "Read"
             },
             "problem": null
         }

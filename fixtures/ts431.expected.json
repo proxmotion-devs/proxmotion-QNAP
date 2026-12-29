@@ -39,7 +39,7 @@
             "label": "Network port 1",
             "health": "ok",
             "details": {
-                "Speed (Mbit/s)": 1000
+                "Highest speed (Mbit/s)": 1000
             },
             "problem": null
         },
@@ -113,7 +113,8 @@
                 "System health": "Read",
                 "Disks": "Read",
                 "Volumes": "Read",
-                "Storage pools": "Not offered by this QTS"
+                "Storage pools": "Not offered by this QTS",
+                "Network ports": "Not offered by this QTS"
             },
             "problem": null
         }

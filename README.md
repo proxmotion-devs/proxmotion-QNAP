@@ -2,7 +2,7 @@
 
 An optional, read-only extension for [Proxmotion](https://github.com/proxmotion-devs/proxmotion) that shows the health of QNAP NAS devices next to the servers whose backups they hold. It needs panel 1.1.0 or newer (extension contract 1.0).
 
-**Written from public documentation. The answers of a TS-431P with QTS 5.2.11 were compared in its web interface (2026-12-29) and have the shape the extension expects; the extension itself has not signed in to a real NAS yet.**
+**On 2026-12-30 the extension signed in to a real TS-431P running QTS 5.2.11 and read its status.**
 
 ## What it reads
 
@@ -10,7 +10,8 @@ An optional, read-only extension for [Proxmotion](https://github.com/proxmotion-
 - **Disks**: bay, model, serial number, capacity, SMART state and temperature against the limits set on the NAS. Installed disks and empty bays are counted.
 - **Storage pools** (QTS versions that offer them): state and use, with the limit set on the NAS.
 - **Volumes**: RAID level, disks, state, the progress of a running rebuild or check, used and free space. You choose the percentage at which a filling volume becomes a warning (90 by default); from 98 % on it is critical.
-- **Temperatures, fans, power supplies** where the model reports them, and the connected network ports.
+- **Temperatures, fans, power supplies** where the model reports them.
+- **Network ports** show the link speed and the highest speed each connected physical port supports. A port capable of 1000 Mbit/s or more shows a warning if its link speed is above zero and below 1000 Mbit/s. A 10 Gbit/s port connected at 1000 Mbit/s is fine. If QTS does not provide the network page, the panel shows only the highest speed and gives no speed warning.
 
 What the NAS does not report is left out, never shown as 0. These cases stay apart:
 
@@ -25,13 +26,13 @@ Temperatures, used and free space, pool use and rebuild progress are kept as his
 
 ## Models and firmware
 
-The extension has not signed in to a real NAS yet. The support dates are from QNAP's [product support status](https://www.qnap.com/en/product/status) as of 2026-12-29; look there again before you rely on them.
+The support dates are from QNAP's [product support status](https://www.qnap.com/en/product/status) as of 2026-12-29. Look there again before you rely on them.
 
 | Model | Newest QTS | Security updates | This extension |
 |---|---|---|---|
 | TS-431 (the original) | 4.3.6 | ended 2021-12-31 | Written for it, not tried. Keep it off every network that customers or the internet reach. |
 | TS-431+ | listed for [5.2.12](https://www.qnap.com/en-us/release-notes/qts/5.2.12.3715/20261216) | limited | Should answer the same pages, not tried |
-| TS-431P | 5.2 | ended 2023-12-31 | Its answers on 5.2.11 fit (fixture `ts431p-5.2`): system, disks, volumes and storage pools |
+| TS-431P | 5.2 | ended 2023-12-31 | Tested with QTS 5.2.11 on 2026-12-30 (fixture `ts431p-5.2`) |
 | TS-431P2 | 5.2 | ended 2024-12-31 | Should answer the same pages, not tried |
 | TS-431K, TS-431P3 | 5.2 | until 2027-12-31 | Should answer the same pages, not tried |
 | Other models with QTS | see QNAP | see QNAP | Not looked at |
@@ -41,7 +42,9 @@ The three names TS-431, TS-431+ and TS-431P are different devices with different
 
 ## What it sends
 
-Only what [extension.json](extension.json) lists: signing in and out, and five status pages of the web interface. The panel sends the requests itself, only to the address you enter, with the TLS key you confirmed. The extension never sees the password. It changes nothing on the NAS: no settings, no updates, no restarts, no files.
+The extension signs in, reads six status pages of the web interface and signs out. It also requests details for up to eight storage pools. [extension.json](extension.json) lists every allowed request. When you upgrade to 0.3.0, the panel asks once more for approval to read the network page.
+
+The panel sends the requests itself, only to the address you enter, with the TLS key you confirmed. The extension never sees the password. It cannot change settings, install updates, restart the NAS or modify files.
 
 ## Setup
 

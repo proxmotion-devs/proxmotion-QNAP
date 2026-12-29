@@ -47,6 +47,32 @@
         },
         "body": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<QDocRoot version=\"1.0\"><authPassed><![CDATA[1]]></authPassed><model><modelName><![CDATA[TS-X41]]></modelName><internalModelName><![CDATA[TS-X41]]></internalModelName><platform><![CDATA[TS-NASARM]]></platform><displayModelName><![CDATA[TS-431P]]></displayModelName><storage_v2><![CDATA[1]]></storage_v2><is_zfs><![CDATA[0]]></is_zfs></model><firmware><name><![CDATA[QTS]]></name><version><![CDATA[5.2.11]]></version><number><![CDATA[3661]]></number><build><![CDATA[20261023]]></build><patch><![CDATA[0]]></patch></firmware><hostname><![CDATA[nas01]]></hostname><volumeList><volume><volumeStat><![CDATA[mirror]]></volumeStat><volumeDisks><![CDATA[ 1,2]]></volumeDisks><volumeStatus><![CDATA[0]]></volumeStatus><Progress><![CDATA[100]]></Progress><volumeType><![CDATA[1]]></volumeType><volumeValue><![CDATA[1]]></volumeValue><freeSize><![CDATA[1731]]></freeSize><fstype><![CDATA[9]]></fstype><volumeLabel><![CDATA[backup1]]></volumeLabel></volume><volume><volumeStat><![CDATA[mirror]]></volumeStat><volumeDisks><![CDATA[ 3,4]]></volumeDisks><volumeStatus><![CDATA[0]]></volumeStatus><Progress><![CDATA[100]]></Progress><volumeType><![CDATA[1]]></volumeType><volumeValue><![CDATA[2]]></volumeValue><freeSize><![CDATA[2270]]></freeSize><fstype><![CDATA[9]]></fstype><volumeLabel><![CDATA[backup2]]></volumeLabel></volume></volumeList><volumeUseList><volumeUse><volumeValue><![CDATA[1]]></volumeValue><total_size><![CDATA[1882183356416]]></total_size><free_size><![CDATA[1862560714752]]></free_size><folder_element><sharename><![CDATA[Public]]></sharename><used_size><![CDATA[36864]]></used_size></folder_element></volumeUse><volumeUse><volumeValue><![CDATA[2]]></volumeValue><total_size><![CDATA[2864498655232]]></total_size><free_size><![CDATA[2442612068352]]></free_size><folder_element><sharename><![CDATA[Public]]></sharename><used_size><![CDATA[36864]]></used_size></folder_element></volumeUse></volumeUseList></QDocRoot>"
     },
+    "GET /netmgr/api.fcgi/api/net/list/v2?sid=sample1": {
+        "json": {
+            "interface_list": [
+                {
+                    "interfaceName": "eth0",
+                    "display_name": "Adapter 1",
+                    "default_display_name": "Adapter 1",
+                    "type": "physical",
+                    "status": "1",
+                    "MaxSpeed": "1000",
+                    "speed": "100Mb/s",
+                    "fixed_speed": "0"
+                },
+                {
+                    "interfaceName": "eth1",
+                    "display_name": "Adapter 2",
+                    "default_display_name": "Adapter 2",
+                    "type": "physical",
+                    "status": "0",
+                    "MaxSpeed": "1000",
+                    "speed": "0Mb/s",
+                    "fixed_speed": "0"
+                }
+            ]
+        }
+    },
     "GET /cgi-bin/authLogout.cgi?sid=sample1": {
         "headers": {
             "content-type": "text/xml"

@@ -1,0 +1,56 @@
+{
+    "device": {
+        "vendor": "QNAP"
+    },
+    "components": [
+        {
+            "kind": "system",
+            "id": "system",
+            "label": "System",
+            "health": "ok",
+            "details": {
+                "Reported state": "good"
+            },
+            "problem": null
+        },
+        {
+            "kind": "network",
+            "id": "port-1",
+            "label": "Office",
+            "health": "ok",
+            "details": {
+                "Speed (Mbit/s)": 1000,
+                "Highest speed (Mbit/s)": 1000
+            },
+            "problem": null
+        },
+        {
+            "kind": "network",
+            "id": "port-3",
+            "label": "Backups",
+            "health": "ok",
+            "details": {
+                "Speed (Mbit/s)": 1000,
+                "Highest speed (Mbit/s)": 10000
+            },
+            "problem": null
+        },
+        {
+            "kind": "system",
+            "id": "reading",
+            "label": "Reading",
+            "health": "ok",
+            "details": {
+                "System status": "Not offered by this QTS",
+                "System health": "Read",
+                "Disks": "Not offered by this QTS",
+                "Volumes": "Not offered by this QTS",
+                "Storage pools": "Not offered by this QTS",
+                "Network ports": "Read"
+            },
+            "problem": null
+        }
+    ],
+    "metrics": [],
+    "state": {}
+}

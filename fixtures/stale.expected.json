@@ -26,7 +26,8 @@
                 "System health": "Read",
                 "Disks": "No answer",
                 "Volumes": "Not offered by this QTS",
-                "Storage pools": "Not offered by this QTS"
+                "Storage pools": "Not offered by this QTS",
+                "Network ports": "Not offered by this QTS"
             },
             "problem": "Some parts did not answer. What is missing here may still exist."
         },
