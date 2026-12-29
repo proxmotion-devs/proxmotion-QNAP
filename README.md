@@ -13,6 +13,22 @@ An optional, read-only extension for [Proxmotion](https://github.com/proxmotion-
 
 What the NAS does not report is left out, never shown as 0. When a part does not answer, the reading says so.
 
+## Models and firmware
+
+Nothing here was tried on a real NAS. The support dates are from QNAP's [product support status](https://www.qnap.com/en/product/status) as of 2026-12-29; look there again before you rely on them.
+
+| Model | Newest QTS | Security updates | This extension |
+|---|---|---|---|
+| TS-431 (the original) | 4.3.6 | ended 2021-12-31 | Written for it, not tried. Keep it off every network that customers or the internet reach. |
+| TS-431+ | listed for [5.2.12](https://www.qnap.com/en-us/release-notes/qts/5.2.12.3715/20261216) | limited | Should answer the same pages, not tried |
+| TS-431P | 5.2 | ended 2023-12-31 | Should answer the same pages, not tried |
+| TS-431P2 | 5.2 | ended 2024-12-31 | Should answer the same pages, not tried |
+| TS-431K, TS-431P3 | 5.2 | until 2027-12-31 | Should answer the same pages, not tried |
+| Other models with QTS | see QNAP | see QNAP | Not looked at |
+| QuTS hero, QES | | | Not supported |
+
+The three names TS-431, TS-431+ and TS-431P are different devices with different processors, so a result on one says nothing certain about the others. If you try one, please open an issue with the model, the QTS version and what was missing.
+
 ## What it sends
 
 Only what [extension.json](extension.json) lists: signing in and out, and four status pages of the web interface. The panel sends the requests itself, only to the address you enter, with the TLS key you confirmed. The extension never sees the password. It changes nothing on the NAS: no settings, no updates, no restarts, no files.
