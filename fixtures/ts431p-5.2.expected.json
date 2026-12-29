@@ -1,0 +1,394 @@
+{
+    "device": {
+        "vendor": "QNAP",
+        "model": "TS-431P",
+        "serial": "EXAMPLE0",
+        "firmware": "5.2.11 20261023",
+        "name": "nas01"
+    },
+    "metrics": [
+        {
+            "key": "system.uptime",
+            "label": "Uptime",
+            "value": 2090378,
+            "unit": "seconds",
+            "component": null
+        },
+        {
+            "key": "cpu.used_percent",
+            "label": "Processor use",
+            "value": 37.9,
+            "unit": "percent",
+            "component": null
+        },
+        {
+            "key": "memory.used_percent",
+            "label": "Memory use",
+            "value": 38.9,
+            "unit": "percent",
+            "component": null
+        },
+        {
+            "key": "temp-system.celsius",
+            "label": "System temperature",
+            "value": 28,
+            "unit": "celsius",
+            "component": "temp-system"
+        },
+        {
+            "key": "fan-1.rpm",
+            "label": "Fan 1",
+            "value": 480,
+            "unit": "rpm",
+            "component": "fan-1"
+        },
+        {
+            "key": "disk-0-1.celsius",
+            "label": "Disk 1 temperature",
+            "value": 27,
+            "unit": "celsius",
+            "component": "disk-0-1"
+        },
+        {
+            "key": "disk-0-2.celsius",
+            "label": "Disk 2 temperature",
+            "value": 27,
+            "unit": "celsius",
+            "component": "disk-0-2"
+        },
+        {
+            "key": "disk-0-3.celsius",
+            "label": "Disk 3 temperature",
+            "value": 27,
+            "unit": "celsius",
+            "component": "disk-0-3"
+        },
+        {
+            "key": "disk-0-4.celsius",
+            "label": "Disk 4 temperature",
+            "value": 30,
+            "unit": "celsius",
+            "component": "disk-0-4"
+        },
+        {
+            "key": "disks.installed",
+            "label": "Disks installed",
+            "value": 4,
+            "unit": "count",
+            "component": null
+        },
+        {
+            "key": "disks.empty_bays",
+            "label": "Empty bays",
+            "value": 0,
+            "unit": "count",
+            "component": null
+        },
+        {
+            "key": "volume-1.used_bytes",
+            "label": "Volume 1 used",
+            "value": 19622641664,
+            "unit": "bytes",
+            "component": "volume-1"
+        },
+        {
+            "key": "volume-1.free_bytes",
+            "label": "Volume 1 free",
+            "value": 1862560714752,
+            "unit": "bytes",
+            "component": "volume-1"
+        },
+        {
+            "key": "volume-1.used_percent",
+            "label": "Volume 1 use",
+            "value": 1,
+            "unit": "percent",
+            "component": "volume-1"
+        },
+        {
+            "key": "volume-2.used_bytes",
+            "label": "Volume 2 used",
+            "value": 421886586880,
+            "unit": "bytes",
+            "component": "volume-2"
+        },
+        {
+            "key": "volume-2.free_bytes",
+            "label": "Volume 2 free",
+            "value": 2442612068352,
+            "unit": "bytes",
+            "component": "volume-2"
+        },
+        {
+            "key": "volume-2.used_percent",
+            "label": "Volume 2 use",
+            "value": 14.7,
+            "unit": "percent",
+            "component": "volume-2"
+        },
+        {
+            "key": "pool-1.used_percent",
+            "label": "Storage pool 1 use",
+            "value": 6.4,
+            "unit": "percent",
+            "component": "pool-1"
+        },
+        {
+            "key": "pool-2.used_percent",
+            "label": "Storage pool 2 use",
+            "value": 18.3,
+            "unit": "percent",
+            "component": "pool-2"
+        }
+    ],
+    "components": [
+        {
+            "kind": "system",
+            "id": "system",
+            "label": "System",
+            "health": "ok",
+            "details": {
+                "Reported state": "good"
+            },
+            "problem": null
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-system",
+            "label": "System temperature",
+            "health": "ok",
+            "details": [],
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "fan-1",
+            "label": "Fan 1",
+            "health": "ok",
+            "details": [],
+            "problem": null
+        },
+        {
+            "kind": "psu",
+            "id": "psu-1",
+            "label": "Power supply 1",
+            "health": "ok",
+            "details": {
+                "State code": 0
+            },
+            "problem": null
+        },
+        {
+            "kind": "network",
+            "id": "port-1",
+            "label": "Adapter 1",
+            "health": "ok",
+            "details": {
+                "Speed (Mbit/s)": 1000
+            },
+            "problem": null
+        },
+        {
+            "kind": "disk",
+            "id": "disk-0-1",
+            "label": "3.5\" SATA HDD 1",
+            "health": "ok",
+            "details": {
+                "Bay": "0:1",
+                "Model": "EXAMPLE2000",
+                "Serial number": "EXAMPLE1",
+                "Firmware": "A1",
+                "Capacity": "1.82 TB",
+                "Type": "HDD",
+                "SMART state": "OK"
+            },
+            "problem": null
+        },
+        {
+            "kind": "disk",
+            "id": "disk-0-2",
+            "label": "3.5\" SATA HDD 2",
+            "health": "ok",
+            "details": {
+                "Bay": "0:2",
+                "Model": "EXAMPLE2000",
+                "Serial number": "EXAMPLE2",
+                "Firmware": "A1",
+                "Capacity": "1.82 TB",
+                "Type": "HDD",
+                "SMART state": "OK"
+            },
+            "problem": null
+        },
+        {
+            "kind": "disk",
+            "id": "disk-0-3",
+            "label": "3.5\" SATA HDD 3",
+            "health": "ok",
+            "details": {
+                "Bay": "0:3",
+                "Model": "EXAMPLE3000",
+                "Serial number": "EXAMPLE3",
+                "Firmware": "A1",
+                "Capacity": "2.73 TB",
+                "Type": "HDD",
+                "SMART state": "OK"
+            },
+            "problem": null
+        },
+        {
+            "kind": "disk",
+            "id": "disk-0-4",
+            "label": "3.5\" SATA HDD 4",
+            "health": "ok",
+            "details": {
+                "Bay": "0:4",
+                "Model": "EXAMPLE3000B",
+                "Serial number": "EXAMPLE4",
+                "Firmware": "0001",
+                "Capacity": "2.73 TB",
+                "Type": "HDD",
+                "SMART state": "OK"
+            },
+            "problem": null
+        },
+        {
+            "kind": "volume",
+            "id": "volume-1",
+            "label": "backup1",
+            "health": "ok",
+            "details": {
+                "RAID": "mirror",
+                "Disks": "1,2",
+                "State code": "0"
+            },
+            "problem": null
+        },
+        {
+            "kind": "volume",
+            "id": "volume-2",
+            "label": "backup2",
+            "health": "ok",
+            "details": {
+                "RAID": "mirror",
+                "Disks": "3,4",
+                "State code": "0"
+            },
+            "problem": null
+        },
+        {
+            "kind": "raid",
+            "id": "pool-1",
+            "label": "Storage pool 1",
+            "health": "ok",
+            "details": {
+                "Number on the NAS": "1",
+                "State code": "0"
+            },
+            "problem": null
+        },
+        {
+            "kind": "raid",
+            "id": "pool-2",
+            "label": "Storage pool 2",
+            "health": "ok",
+            "details": {
+                "Number on the NAS": "2",
+                "State code": "0"
+            },
+            "problem": null
+        },
+        {
+            "kind": "system",
+            "id": "reading",
+            "label": "Reading",
+            "health": "ok",
+            "details": {
+                "System status": "Read",
+                "System health": "Read",
+                "Disks": "Read",
+                "Volumes": "Read",
+                "Storage pools": "Read"
+            },
+            "problem": null
+        }
+    ],
+    "state": {
+        "disk": {
+            "at": 1735430400,
+            "parts": [
+                {
+                    "id": "disk-0-1",
+                    "label": "3.5\" SATA HDD 1",
+                    "health": "ok",
+                    "details": {
+                        "Bay": "0:1",
+                        "Model": "EXAMPLE2000",
+                        "Serial number": "EXAMPLE1"
+                    }
+                },
+                {
+                    "id": "disk-0-2",
+                    "label": "3.5\" SATA HDD 2",
+                    "health": "ok",
+                    "details": {
+                        "Bay": "0:2",
+                        "Model": "EXAMPLE2000",
+                        "Serial number": "EXAMPLE2"
+                    }
+                },
+                {
+                    "id": "disk-0-3",
+                    "label": "3.5\" SATA HDD 3",
+                    "health": "ok",
+                    "details": {
+                        "Bay": "0:3",
+                        "Model": "EXAMPLE3000",
+                        "Serial number": "EXAMPLE3"
+                    }
+                },
+                {
+                    "id": "disk-0-4",
+                    "label": "3.5\" SATA HDD 4",
+                    "health": "ok",
+                    "details": {
+                        "Bay": "0:4",
+                        "Model": "EXAMPLE3000B",
+                        "Serial number": "EXAMPLE4"
+                    }
+                }
+            ]
+        },
+        "volume": {
+            "at": 1735430400,
+            "parts": [
+                {
+                    "id": "volume-1",
+                    "label": "backup1",
+                    "health": "ok"
+                },
+                {
+                    "id": "volume-2",
+                    "label": "backup2",
+                    "health": "ok"
+                }
+            ]
+        },
+        "raid": {
+            "at": 1735430400,
+            "parts": [
+                {
+                    "id": "pool-1",
+                    "label": "Storage pool 1",
+                    "health": "ok"
+                },
+                {
+                    "id": "pool-2",
+                    "label": "Storage pool 2",
+                    "health": "ok"
+                }
+            ]
+        }
+    },
+    "events": null
+}

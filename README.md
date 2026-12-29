@@ -2,7 +2,7 @@
 
 An optional, read-only extension for [Proxmotion](https://github.com/proxmotion-devs/proxmotion) that shows the health of QNAP NAS devices next to the servers whose backups they hold. It needs panel 1.1.0 or newer (extension contract 1.0).
 
-**Written from public documentation and tested with made-up answers in the shape QTS uses. It has not been tried on a real NAS yet.**
+**Written from public documentation. The answers of a TS-431P with QTS 5.2.11 were compared in its web interface (2026-12-29) and have the shape the extension expects; the extension itself has not signed in to a real NAS yet.**
 
 ## What it reads
 
@@ -25,13 +25,13 @@ Temperatures, used and free space, pool use and rebuild progress are kept as his
 
 ## Models and firmware
 
-Nothing here was tried on a real NAS. The support dates are from QNAP's [product support status](https://www.qnap.com/en/product/status) as of 2026-12-29; look there again before you rely on them.
+The extension has not signed in to a real NAS yet. The support dates are from QNAP's [product support status](https://www.qnap.com/en/product/status) as of 2026-12-29; look there again before you rely on them.
 
 | Model | Newest QTS | Security updates | This extension |
 |---|---|---|---|
 | TS-431 (the original) | 4.3.6 | ended 2021-12-31 | Written for it, not tried. Keep it off every network that customers or the internet reach. |
 | TS-431+ | listed for [5.2.12](https://www.qnap.com/en-us/release-notes/qts/5.2.12.3715/20261216) | limited | Should answer the same pages, not tried |
-| TS-431P | 5.2 | ended 2023-12-31 | Should answer the same pages, not tried |
+| TS-431P | 5.2 | ended 2023-12-31 | Its answers on 5.2.11 fit (fixture `ts431p-5.2`): system, disks, volumes and storage pools |
 | TS-431P2 | 5.2 | ended 2024-12-31 | Should answer the same pages, not tried |
 | TS-431K, TS-431P3 | 5.2 | until 2027-12-31 | Should answer the same pages, not tried |
 | Other models with QTS | see QNAP | see QNAP | Not looked at |
@@ -66,6 +66,6 @@ php tests/run.php <panel>/panel/resources/extensions/runtime.php
 php artisan extensions:check <this directory> --recorded=<this directory>/fixtures/ts431.json
 ```
 
-The fixtures hold no answers of real devices. Please remove serial numbers, names and addresses before sending one in an issue.
+The fixtures hold no answers of real devices; `ts431p-5.2` keeps the form of real ones with invented names and numbers. Please remove serial numbers, names and addresses before sending one in an issue.
 
 Further plans: [monitoring and backups](PLAN.md), [events and phones](EVENTS.md), [roadmap](ROADMAP.md).
