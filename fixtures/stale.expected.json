@@ -1,0 +1,102 @@
+{
+    "device": {
+        "vendor": "QNAP",
+        "model": "TS-251",
+        "firmware": "4.5.1 20210101",
+        "name": "nas03"
+    },
+    "components": [
+        {
+            "kind": "system",
+            "id": "system",
+            "label": "System",
+            "health": "ok",
+            "details": {
+                "Reported state": "good"
+            },
+            "problem": null
+        },
+        {
+            "kind": "system",
+            "id": "reading",
+            "label": "Reading",
+            "health": "unknown",
+            "details": {
+                "System status": "Refused",
+                "System health": "Read",
+                "Disks": "No answer",
+                "Volumes": "Not offered by this QTS",
+                "Storage pools": "Not offered by this QTS"
+            },
+            "problem": "Some parts did not answer. What is missing here may still exist."
+        },
+        {
+            "kind": "disk",
+            "id": "disk-1",
+            "label": "Disk 1",
+            "health": "unknown",
+            "details": {
+                "Bay": "1",
+                "Last read": "2024-12-28 21:13 UTC"
+            },
+            "problem": "The NAS did not report this part this time. This is what the last reading found."
+        },
+        {
+            "kind": "disk",
+            "id": "disk-2",
+            "label": "Disk 2",
+            "health": "critical",
+            "details": {
+                "Bay": "2",
+                "Last read": "2024-12-28 21:13 UTC"
+            },
+            "problem": "The NAS reports this disk as failing. Check it and have a replacement ready."
+        },
+        {
+            "kind": "volume",
+            "id": "volume-1",
+            "label": "Data",
+            "health": "unknown",
+            "details": {
+                "Last read": "2024-12-27 11:46 UTC"
+            },
+            "problem": "The NAS did not report this part this time. This is what the last reading found."
+        }
+    ],
+    "metrics": [],
+    "state": {
+        "disk": {
+            "at": 1735420400,
+            "parts": [
+                {
+                    "id": "disk-1",
+                    "label": "Disk 1",
+                    "health": "ok",
+                    "details": {
+                        "Bay": "1"
+                    }
+                },
+                {
+                    "id": "disk-2",
+                    "label": "Disk 2",
+                    "health": "critical",
+                    "problem": "The NAS reports this disk as failing. Check it and have a replacement ready.",
+                    "details": {
+                        "Bay": "2"
+                    }
+                }
+            ]
+        },
+        "volume": {
+            "at": 1735300000,
+            "parts": [
+                {
+                    "id": "volume-1",
+                    "label": "Data",
+                    "health": "critical",
+                    "problem": "The volume is nearly full. New backups may fail."
+                }
+            ]
+        }
+    }
+}

@@ -8,6 +8,70 @@
     },
     "components": [
         {
+            "kind": "system",
+            "id": "system",
+            "label": "System",
+            "health": "warning",
+            "details": {
+                "Reported state": "warning"
+            },
+            "problem": "The NAS reports a warning about its system health."
+        },
+        {
+            "kind": "temperature",
+            "id": "temp-cpu",
+            "label": "Processor temperature",
+            "health": "critical",
+            "details": [],
+            "problem": "It is hotter than the limit set on the NAS."
+        },
+        {
+            "kind": "fan",
+            "id": "fan-1",
+            "label": "Fan 1",
+            "health": "ok",
+            "details": [],
+            "problem": null
+        },
+        {
+            "kind": "fan",
+            "id": "fan-2",
+            "label": "Fan 2",
+            "health": "critical",
+            "details": [],
+            "problem": "The NAS reports this fan as failed."
+        },
+        {
+            "kind": "psu",
+            "id": "psu-1",
+            "label": "Power supply 1",
+            "health": "ok",
+            "details": {
+                "State code": 0
+            },
+            "problem": null
+        },
+        {
+            "kind": "psu",
+            "id": "psu-2",
+            "label": "Power supply 2",
+            "health": "warning",
+            "details": {
+                "State code": -1
+            },
+            "problem": "The NAS does not report this power supply as working."
+        },
+        {
+            "kind": "network",
+            "id": "port-1",
+            "label": "Adapter 1",
+            "health": "ok",
+            "details": {
+                "Speed (Mbit/s)": 10000
+            },
+            "problem": null
+        },
+        {
             "kind": "disk",
             "id": "disk-0-1",
             "label": "Disk 1",
@@ -16,23 +80,6 @@
                 "Bay": "0:1",
                 "Model": "EXAMPLE SSD",
                 "Serial number": "SYNS1",
-                "Firmware": "1.0",
-                "Capacity": "3.64 TB",
-                "Type": "SSD",
-                "SMART state": "OK",
-                "Input and output": "OK"
-            },
-            "problem": null
-        },
-        {
-            "kind": "disk",
-            "id": "disk-0-1-n5",
-            "label": "Disk 6",
-            "health": "ok",
-            "details": {
-                "Bay": "0:1",
-                "Model": "EXAMPLE SSD",
-                "Serial number": "SYNS9",
                 "Firmware": "1.0",
                 "Capacity": "3.64 TB",
                 "Type": "SSD",
@@ -108,68 +155,21 @@
             "problem": null
         },
         {
-            "kind": "fan",
-            "id": "fan-1",
-            "label": "Fan 1",
-            "health": "ok",
-            "details": [],
-            "problem": null
-        },
-        {
-            "kind": "fan",
-            "id": "fan-2",
-            "label": "Fan 2",
-            "health": "critical",
-            "details": [],
-            "problem": "The NAS reports this fan as failed."
-        },
-        {
-            "kind": "network",
-            "id": "port-1",
-            "label": "Adapter 1",
+            "kind": "disk",
+            "id": "disk-0-1-n5",
+            "label": "Disk 6",
             "health": "ok",
             "details": {
-                "Speed (Mbit/s)": 10000
+                "Bay": "0:1",
+                "Model": "EXAMPLE SSD",
+                "Serial number": "SYNS9",
+                "Firmware": "1.0",
+                "Capacity": "3.64 TB",
+                "Type": "SSD",
+                "SMART state": "OK",
+                "Input and output": "OK"
             },
             "problem": null
-        },
-        {
-            "kind": "psu",
-            "id": "psu-1",
-            "label": "Power supply 1",
-            "health": "ok",
-            "details": {
-                "State code": 0
-            },
-            "problem": null
-        },
-        {
-            "kind": "psu",
-            "id": "psu-2",
-            "label": "Power supply 2",
-            "health": "warning",
-            "details": {
-                "State code": -1
-            },
-            "problem": "The NAS does not report this power supply as working."
-        },
-        {
-            "kind": "system",
-            "id": "system",
-            "label": "System",
-            "health": "warning",
-            "details": {
-                "Reported state": "warning"
-            },
-            "problem": "The NAS reports a warning about its system health."
-        },
-        {
-            "kind": "temperature",
-            "id": "temp-cpu",
-            "label": "Processor temperature",
-            "health": "critical",
-            "details": [],
-            "problem": "It is hotter than the limit set on the NAS."
         },
         {
             "kind": "volume",
@@ -182,7 +182,7 @@
                 "State code": "-3",
                 "Progress (%)": 37
             },
-            "problem": "The volume is not in its normal state. It may be degraded, rebuilding or not mounted; look at it in Storage & Snapshots on the NAS."
+            "problem": "The volume is being rebuilt, checked or changed. Until that is done, another failed disk may cost the data."
         },
         {
             "kind": "volume",
@@ -192,7 +192,7 @@
             "details": {
                 "RAID": "mirror",
                 "Disks": "3,4",
-                "State code": "0"
+                "State code": "-7"
             },
             "problem": "The volume is nearly full. New backups may fail."
         },
@@ -219,6 +219,42 @@
                 "State code": "0"
             },
             "problem": null
+        },
+        {
+            "kind": "raid",
+            "id": "pool-1",
+            "label": "Storage pool 1",
+            "health": "unknown",
+            "details": {
+                "Number on the NAS": "1",
+                "State code": "-3"
+            },
+            "problem": "The NAS gives a state for this storage pool that is not known here. Look at it in Storage & Snapshots on the NAS."
+        },
+        {
+            "kind": "raid",
+            "id": "pool-2",
+            "label": "Storage pool 2",
+            "health": "warning",
+            "details": {
+                "Number on the NAS": "2",
+                "State code": "0"
+            },
+            "problem": "The storage pool is fuller than the limit set on the NAS."
+        },
+        {
+            "kind": "system",
+            "id": "reading",
+            "label": "Reading",
+            "health": "ok",
+            "details": {
+                "System status": "Read",
+                "System health": "Read",
+                "Disks": "Read",
+                "Volumes": "Read",
+                "Storage pools": "Read"
+            },
+            "problem": null
         }
     ],
     "metrics": [
@@ -230,11 +266,32 @@
             "component": null
         },
         {
-            "key": "disk-0-1-n5.celsius",
-            "label": "Disk 6 temperature",
-            "value": 62,
+            "key": "memory.used_percent",
+            "label": "Memory use",
+            "value": 18.6,
+            "unit": "percent",
+            "component": null
+        },
+        {
+            "key": "temp-cpu.celsius",
+            "label": "Processor temperature",
+            "value": 83,
             "unit": "celsius",
-            "component": "disk-0-1-n5"
+            "component": "temp-cpu"
+        },
+        {
+            "key": "fan-1.rpm",
+            "label": "Fan 1",
+            "value": 1489,
+            "unit": "rpm",
+            "component": "fan-1"
+        },
+        {
+            "key": "fan-2.rpm",
+            "label": "Fan 2",
+            "value": 0,
+            "unit": "rpm",
+            "component": "fan-2"
         },
         {
             "key": "disk-0-1.celsius",
@@ -265,43 +322,43 @@
             "component": "disk-0-5"
         },
         {
-            "key": "fan-1.rpm",
-            "label": "Fan 1",
-            "value": 1489,
-            "unit": "rpm",
-            "component": "fan-1"
+            "key": "disk-0-1-n5.celsius",
+            "label": "Disk 6 temperature",
+            "value": 62,
+            "unit": "celsius",
+            "component": "disk-0-1-n5"
         },
         {
-            "key": "fan-2.rpm",
-            "label": "Fan 2",
-            "value": 0,
-            "unit": "rpm",
-            "component": "fan-2"
-        },
-        {
-            "key": "memory.used_percent",
-            "label": "Memory use",
-            "value": 18.6,
-            "unit": "percent",
+            "key": "disks.installed",
+            "label": "Disks installed",
+            "value": 6,
+            "unit": "count",
             "component": null
         },
         {
-            "key": "temp-cpu.celsius",
-            "label": "Processor temperature",
-            "value": 83,
-            "unit": "celsius",
-            "component": "temp-cpu"
+            "key": "disks.empty_bays",
+            "label": "Empty bays",
+            "value": 0,
+            "unit": "count",
+            "component": null
         },
         {
-            "key": "volume-1.free_bytes",
-            "label": "Volume 1 free",
-            "value": 500000000000,
-            "unit": "bytes",
+            "key": "volume-1.progress_percent",
+            "label": "Volume 1 progress",
+            "value": 37,
+            "unit": "percent",
             "component": "volume-1"
         },
         {
             "key": "volume-1.used_bytes",
             "label": "Volume 1 used",
+            "value": 500000000000,
+            "unit": "bytes",
+            "component": "volume-1"
+        },
+        {
+            "key": "volume-1.free_bytes",
+            "label": "Volume 1 free",
             "value": 500000000000,
             "unit": "bytes",
             "component": "volume-1"
@@ -314,16 +371,16 @@
             "component": "volume-1"
         },
         {
-            "key": "volume-2.free_bytes",
-            "label": "Volume 2 free",
-            "value": 100000000000,
+            "key": "volume-2.used_bytes",
+            "label": "Volume 2 used",
+            "value": 900000000000,
             "unit": "bytes",
             "component": "volume-2"
         },
         {
-            "key": "volume-2.used_bytes",
-            "label": "Volume 2 used",
-            "value": 900000000000,
+            "key": "volume-2.free_bytes",
+            "label": "Volume 2 free",
+            "value": 100000000000,
             "unit": "bytes",
             "component": "volume-2"
         },
@@ -335,16 +392,16 @@
             "component": "volume-2"
         },
         {
-            "key": "volume-3.free_bytes",
-            "label": "Volume 3 free",
-            "value": 10000000000,
+            "key": "volume-3.used_bytes",
+            "label": "Volume 3 used",
+            "value": 990000000000,
             "unit": "bytes",
             "component": "volume-3"
         },
         {
-            "key": "volume-3.used_bytes",
-            "label": "Volume 3 used",
-            "value": 990000000000,
+            "key": "volume-3.free_bytes",
+            "label": "Volume 3 free",
+            "value": 10000000000,
             "unit": "bytes",
             "component": "volume-3"
         },
@@ -354,7 +411,126 @@
             "value": 99,
             "unit": "percent",
             "component": "volume-3"
+        },
+        {
+            "key": "pool-2.used_percent",
+            "label": "Storage pool 2 use",
+            "value": 90,
+            "unit": "percent",
+            "component": "pool-2"
         }
     ],
-    "state": {}
+    "state": {
+        "disk": {
+            "at": 1735430400,
+            "parts": [
+                {
+                    "id": "disk-0-1",
+                    "label": "Disk 1",
+                    "health": "ok",
+                    "details": {
+                        "Bay": "0:1",
+                        "Model": "EXAMPLE SSD",
+                        "Serial number": "SYNS1"
+                    }
+                },
+                {
+                    "id": "disk-0-2",
+                    "label": "Disk 2",
+                    "health": "critical",
+                    "problem": "The NAS reports this disk as failing. Check it and have a replacement ready.",
+                    "details": {
+                        "Bay": "0:2",
+                        "Model": "EXAMPLE HDD",
+                        "Serial number": "SYNS2"
+                    }
+                },
+                {
+                    "id": "disk-0-3",
+                    "label": "Disk 3",
+                    "health": "warning",
+                    "problem": "The disk is hotter than the limit set on the NAS.",
+                    "details": {
+                        "Bay": "0:3",
+                        "Model": "EXAMPLE HDD",
+                        "Serial number": "SYNS3"
+                    }
+                },
+                {
+                    "id": "disk-0-4",
+                    "label": "Disk 4",
+                    "health": "warning",
+                    "problem": "The NAS reports a warning for this disk.",
+                    "details": {
+                        "Bay": "0:4",
+                        "Model": "EXAMPLE HDD"
+                    }
+                },
+                {
+                    "id": "disk-0-5",
+                    "label": "Disk 5",
+                    "health": "unknown",
+                    "details": {
+                        "Bay": "0:5",
+                        "Model": "EXAMPLE HDD"
+                    }
+                },
+                {
+                    "id": "disk-0-1-n5",
+                    "label": "Disk 6",
+                    "health": "ok",
+                    "details": {
+                        "Bay": "0:1",
+                        "Model": "EXAMPLE SSD",
+                        "Serial number": "SYNS9"
+                    }
+                }
+            ]
+        },
+        "volume": {
+            "at": 1735430400,
+            "parts": [
+                {
+                    "id": "volume-1",
+                    "label": "Data",
+                    "health": "warning",
+                    "problem": "The volume is being rebuilt, checked or changed. Until that is done, another failed disk may cost the data."
+                },
+                {
+                    "id": "volume-2",
+                    "label": "Backups",
+                    "health": "warning",
+                    "problem": "The volume is nearly full. New backups may fail."
+                },
+                {
+                    "id": "volume-3",
+                    "label": "Full",
+                    "health": "critical",
+                    "problem": "The volume is nearly full. New backups may fail."
+                },
+                {
+                    "id": "volume-4",
+                    "label": "Unknown use",
+                    "health": "ok"
+                }
+            ]
+        },
+        "raid": {
+            "at": 1735430400,
+            "parts": [
+                {
+                    "id": "pool-1",
+                    "label": "Storage pool 1",
+                    "health": "unknown",
+                    "problem": "The NAS gives a state for this storage pool that is not known here. Look at it in Storage & Snapshots on the NAS."
+                },
+                {
+                    "id": "pool-2",
+                    "label": "Storage pool 2",
+                    "health": "warning",
+                    "problem": "The storage pool is fuller than the limit set on the NAS."
+                }
+            ]
+        }
+    }
 }

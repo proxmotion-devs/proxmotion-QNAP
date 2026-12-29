@@ -17,7 +17,12 @@ final class QtsClient
 
     private int $denied = 0;
 
+    private string $reason = 'No answer';
+
     private bool $incomplete = false;
+
+    /** @var array<string, string> how each part of the reading went */
+    private array $parts = [];
 
     public function __construct(private readonly Device $device) {}
 
@@ -54,37 +59,65 @@ final class QtsClient
         $this->sid = null;
     }
 
-    /** Null when the NAS did not give this part. */
-    public function read(string $target): ?Xml
+    /**
+     * Null when the NAS did not give this part.
+     *
+     * @param  string  $part  its name on the page
+     * @param  string  $holds  the element an answer has to have
+     * @param  bool  $optional  whether QTS versions without it are normal
+     */
+    public function read(string $part, string $target, string $holds, bool $optional = false): ?Xml
+    {
+        $answer = $this->ask($target, $optional);
+        if ($answer !== null && $answer->child($holds) === null) {
+            $this->parts[$part] = 'Not in the answer';
+
+            return null;
+        }
+        $this->parts[$part] = $answer === null ? $this->reason : 'Read';
+
+        return $answer;
+    }
+
+    /** @return array<string, string> */
+    public function parts(): array
+    {
+        return $this->parts;
+    }
+
+    private function ask(string $target, bool $optional): ?Xml
     {
         try {
             $response = $this->device->get('/cgi-bin/'.$target.'&sid='.$this->sid);
         } catch (AccessDenied) {
-            $this->denied++;
-            $this->incomplete = true;
-
-            return null;
+            return $this->without('Refused', $optional);
         } catch (CollectFailed) {
-            $this->incomplete = true;
+            return $this->without('No answer', $optional);
+        }
+        if ($response->status === 404) {
+            $this->reason = 'Not offered by this QTS';
 
             return null;
         }
         $answer = $response->ok() ? Xml::parse($response->body) : null;
         if ($answer === null) {
-            // 404: this QTS does not have the part at all.
-            $this->incomplete = $this->incomplete || $response->status !== 404;
-
-            return null;
+            return $this->without('No answer', $optional);
         }
         if ($answer->text('authPassed') === '0') {
-            $this->denied++;
-            $this->incomplete = true;
-
-            return null;
+            return $this->without('Refused', $optional);
         }
         $this->succeeded++;
 
         return $answer;
+    }
+
+    private function without(string $reason, bool $optional): null
+    {
+        $this->reason = $reason;
+        $this->denied += $reason === 'Refused' ? 1 : 0;
+        $this->incomplete = $this->incomplete || ! $optional;
+
+        return null;
     }
 
     public function succeeded(): int

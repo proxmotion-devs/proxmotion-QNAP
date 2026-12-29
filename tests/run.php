@@ -200,7 +200,7 @@ function validateManifest(array $manifest, array &$failures): array
         'format' => 1,
         'id' => 'qnap-nas',
         'name' => 'QNAP NAS (QTS)',
-        'version' => '0.1.0',
+        'version' => '0.2.0',
         'publisher' => 'proxmotion-devs',
         'api' => '1.0',
         'namespace' => 'Proxmotion\\QnapNas',
@@ -342,6 +342,8 @@ function verifyManifestRequestGate(array $rules, array &$failures): void
         ['GET', '/cgi-bin/sys/sysRequest.cgi?subfunc=power_mgmt&apply=restart&sid=abc123'],
         ['GET', '/cgi-bin/disk/qsmart.cgi?func=all_hd_data&sid=abc123&func=other'],
         ['GET', '/cgi-bin/disk/qsmart.cgi?func=start_test&sid=abc123'],
+        ['GET', '/cgi-bin/disk/disk_manage.cgi?func=create_pool&sid=abc123'],
+        ['GET', '/cgi-bin/disk/disk_manage.cgi?func=extra_get&Pool_Info=1&poolID=1&sid=abc123&apply=1'],
     ];
     foreach ($mustRefuse as [$method, $path]) {
         if (manifestAllows($rules, $method, $path)) {

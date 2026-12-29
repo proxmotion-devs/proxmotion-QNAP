@@ -8,14 +8,6 @@
     "components": [
         {
             "kind": "system",
-            "id": "reading",
-            "label": "Reading",
-            "health": "unknown",
-            "details": [],
-            "problem": "Some parts did not answer. What is missing here may still exist."
-        },
-        {
-            "kind": "system",
             "id": "system",
             "label": "System",
             "health": "ok",
@@ -23,6 +15,20 @@
                 "Reported state": "good"
             },
             "problem": null
+        },
+        {
+            "kind": "system",
+            "id": "reading",
+            "label": "Reading",
+            "health": "unknown",
+            "details": {
+                "System status": "Refused",
+                "System health": "Read",
+                "Disks": "No answer",
+                "Volumes": "Not offered by this QTS",
+                "Storage pools": "Not offered by this QTS"
+            },
+            "problem": "Some parts did not answer. What is missing here may still exist."
         }
     ],
     "metrics": [],
