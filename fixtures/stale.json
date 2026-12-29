@@ -1,0 +1,64 @@
+{
+    "state": {
+        "disk": {
+            "at": 1735420400,
+            "parts": [
+                {
+                    "id": "disk-1",
+                    "label": "Disk 1",
+                    "health": "ok",
+                    "details": {
+                        "Bay": "1"
+                    }
+                },
+                {
+                    "id": "disk-2",
+                    "label": "Disk 2",
+                    "health": "critical",
+                    "problem": "The NAS reports this disk as failing. Check it and have a replacement ready.",
+                    "details": {
+                        "Bay": "2"
+                    }
+                }
+            ]
+        },
+        "volume": {
+            "at": 1735300000,
+            "parts": [
+                {
+                    "id": "volume-1",
+                    "label": "Data",
+                    "health": "critical",
+                    "problem": "The volume is nearly full. New backups may fail."
+                }
+            ]
+        }
+    },
+    "POST /cgi-bin/authLogin.cgi": {
+        "headers": {
+            "content-type": "text/xml"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<QDocRoot version=\"1.0\">\n<authPassed><![CDATA[1]]></authPassed>\n<authSid><![CDATA[sample3]]></authSid>\n<isAdmin><![CDATA[1]]></isAdmin>\n</QDocRoot>"
+    },
+    "GET /cgi-bin/management/manaRequest.cgi?subfunc=sysinfo&hd=no&multicpu=1&sid=sample3": {
+        "headers": {
+            "content-type": "text/xml"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<QDocRoot version=\"1.0\">\n<authPassed><![CDATA[0]]></authPassed>\n</QDocRoot>"
+    },
+    "GET /cgi-bin/management/manaRequest.cgi?subfunc=sysinfo&sysHealth=1&sid=sample3": {
+        "headers": {
+            "content-type": "text/xml"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<QDocRoot version=\"1.0\">\n<authPassed><![CDATA[1]]></authPassed>\n<model><modelName><![CDATA[TS-X]]></modelName>\n<displayModelName><![CDATA[TS-251]]></displayModelName>\n</model>\n<firmware><version><![CDATA[4.5.1]]></version>\n<build><![CDATA[20210101]]></build>\n</firmware>\n<hostname><![CDATA[nas03]]></hostname>\n<func><name><![CDATA[S_MENU_40]]></name>\n<ownContent><sysHealth><status><![CDATA[good]]></status>\n</sysHealth>\n</ownContent>\n</func>\n</QDocRoot>"
+    },
+    "GET /cgi-bin/disk/qsmart.cgi?func=all_hd_data&sid=sample3": {
+        "status": 503
+    },
+    "GET /cgi-bin/authLogout.cgi?sid=sample3": {
+        "headers": {
+            "content-type": "text/xml"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<QDocRoot version=\"1.0\">\n<authPassed><![CDATA[0]]></authPassed>\n</QDocRoot>"
+    }
+}

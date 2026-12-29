@@ -7,11 +7,21 @@ An optional, read-only extension for [Proxmotion](https://github.com/proxmotion-
 ## What it reads
 
 - **System**: the overall health QTS reports, model, serial number, firmware, name, uptime, processor and memory use.
-- **Disks**: bay, model, serial number, capacity, SMART state and temperature against the limits set on the NAS. Empty bays are left out.
-- **Volumes**: RAID level, disks, state, used and free space. You choose the percentage at which a filling volume becomes a warning (90 by default); from 98 % on it is critical.
+- **Disks**: bay, model, serial number, capacity, SMART state and temperature against the limits set on the NAS. Installed disks and empty bays are counted.
+- **Storage pools** (QTS versions that offer them): state and use, with the limit set on the NAS.
+- **Volumes**: RAID level, disks, state, the progress of a running rebuild or check, used and free space. You choose the percentage at which a filling volume becomes a warning (90 by default); from 98 % on it is critical.
 - **Temperatures, fans, power supplies** where the model reports them, and the connected network ports.
 
-What the NAS does not report is left out, never shown as 0. When a part does not answer, the reading says so.
+What the NAS does not report is left out, never shown as 0. These cases stay apart:
+
+| Case | What the panel shows |
+|---|---|
+| Healthy | The part, with its last figures |
+| Missing: a disk or volume was there and is no longer reported | A warning on the part for 7 days, with the time it went missing. A disk that was replaced or put into another bay is not missing. |
+| Stale: the NAS did not give the part this time | The part as it was last read, with that time, as *Unknown*. A warning or fault stays for a day. |
+| Unsupported: this QTS does not have the part | *Not offered by this QTS* under *Reading* |
+
+Temperatures, used and free space, pool use and rebuild progress are kept as history by the panel.
 
 ## Models and firmware
 
@@ -31,7 +41,7 @@ The three names TS-431, TS-431+ and TS-431P are different devices with different
 
 ## What it sends
 
-Only what [extension.json](extension.json) lists: signing in and out, and four status pages of the web interface. The panel sends the requests itself, only to the address you enter, with the TLS key you confirmed. The extension never sees the password. It changes nothing on the NAS: no settings, no updates, no restarts, no files.
+Only what [extension.json](extension.json) lists: signing in and out, and five status pages of the web interface. The panel sends the requests itself, only to the address you enter, with the TLS key you confirmed. The extension never sees the password. It changes nothing on the NAS: no settings, no updates, no restarts, no files.
 
 ## Setup
 
@@ -44,7 +54,9 @@ Devices are read every 5 minutes. Each reading opens a session on the NAS and cl
 ## Limits
 
 - Not covered: QuTS hero pools, expansion units, snapshots and the jobs of backup applications on the NAS. SNMP is not used, as extensions speak only HTTP.
-- QTS gives volume states as numbers. 0 is the normal state; every other number is shown as a warning with its code.
+- QNAP does not document the numbers QTS gives as volume states. 0 is ready. -7 (ready, in a storage pool), -5 (degraded) and -4 (error) are taken from another open-source client, [qnap-cli](https://docs.rs/crate/qnap/latest), which was tried on a NAS with QTS 5.2. Every other number is shown as a warning with its code. For storage pools only 0 is known.
+- QTS offers no documented page for the members of a RAID group, so the disks of a volume are shown as the NAS lists them.
+- SMART is the state QTS gives for each disk, not the single counters.
 - Very old QTS versions that accept a sign-in only in the address of a page are refused, because the password would end up in logs.
 
 ## Development

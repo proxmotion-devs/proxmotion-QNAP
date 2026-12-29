@@ -57,12 +57,22 @@ final class Reader
 
     public static function disks(Observation $observation, ?Xml $answer): void
     {
+        $entries = $answer?->child('Disk_Info')?->children('entry');
+        if ($entries === null) {
+            return;
+        }
         $count = 0;
+        $empty = 0;
         $seen = [];
-        foreach ($answer?->child('Disk_Info')?->children('entry') ?? [] as $i => $disk) {
+        foreach ($entries as $i => $disk) {
             $model = $disk->text('Model');
             // An empty bay has a number, but no model.
-            if ($model === null || $i >= 200) {
+            if ($model === null) {
+                $empty++;
+
+                continue;
+            }
+            if ($i >= 200) {
                 continue;
             }
             $count++;
@@ -97,6 +107,32 @@ final class Reader
                 $observation->metric($id.'.celsius', $count <= 24 ? "Disk {$count} temperature" : 'Disk temperature', $celsius, 'celsius', $id);
             }
         }
+        $observation->metric('disks.installed', 'Disks installed', $count, 'count');
+        $observation->metric('disks.empty_bays', 'Empty bays', $empty, 'count');
+    }
+
+    /** @param array<string, Xml> $pools */
+    public static function pools(Observation $observation, array $pools): void
+    {
+        foreach (array_keys($pools) as $i => $number) {
+            $pool = $pools[$number];
+            $id = 'pool-'.$number;
+            $state = $pool->text('pool_status');
+            $over = $pool->text('pool_over_threshold') === '1';
+            [$total, $free] = [$pool->number('capacity_bytes'), $pool->number('freesize_bytes')];
+            // Only 0 is known to be ready; another number is shown, not judged.
+            $observation->component('raid', $id, 'Storage pool '.($i + 1), $over ? 'warning' : ($state === '0' ? 'ok' : 'unknown'), array_filter([
+                'Number on the NAS' => (string) $number,
+                'State code' => $state,
+            ], static fn (?string $value): bool => $value !== null), match (true) {
+                $over => 'The storage pool is fuller than the limit set on the NAS.',
+                $state === '0' => null,
+                default => 'The NAS gives a state for this storage pool that is not known here. Look at it in Storage & Snapshots on the NAS.',
+            });
+            if ($total !== null && $free !== null && $total > 0 && $free >= 0 && $free <= $total) {
+                $observation->metric($id.'.used_percent', 'Storage pool '.($i + 1).' use', round(($total - $free) / $total * 100, 1), 'percent', $id);
+            }
+        }
     }
 
     public static function volumes(Observation $observation, ?Xml $answer, mixed $warnAt): void
@@ -118,12 +154,15 @@ final class Reader
             $label = $volume->text('volumeLabel') ?? 'Volume '.$number;
             $state = $volume->text('volumeStatus');
             $progress = $volume->number('Progress');
-            // Anything but 0 is a volume that is not simply ready: degraded, rebuilding, unmounted.
+            // Anything else is a volume that is not simply ready: degraded, rebuilding, unmounted.
             $health = match ($state) {
-                '0' => 'ok',
+                '0', '-7' => 'ok',
                 null => 'unknown',
+                '-4' => 'critical',
                 default => 'warning',
             };
+            // An idle volume may carry any number here.
+            $running = in_array($health, ['warning', 'critical'], true) && $progress !== null && $progress >= 0 && $progress < 100;
             [$total, $free] = [($use[$number] ?? null)?->number('total_size'), ($use[$number] ?? null)?->number('free_size')];
             $known = $total !== null && $free !== null && $total > 0 && $free >= 0 && $free <= $total;
             $percent = $known ? round(($total - $free) / $total * 100, 1) : null;
@@ -137,15 +176,21 @@ final class Reader
                 'RAID' => $volume->text('volumeStat'),
                 'Disks' => $volume->text('volumeDisks'),
                 'State code' => $state,
-                'Progress (%)' => $progress !== null && $progress >= 0 && $progress < 100 ? $progress : null,
+                'Progress (%)' => $running ? $progress : null,
             ], static fn (string|int|float|null $value): bool => $value !== null), match (true) {
+                $health === 'critical' => 'The NAS reports an error on this volume. Look at it in Storage & Snapshots on the NAS.',
+                $running => 'The volume is being rebuilt, checked or changed. Until that is done, another failed disk may cost the data.',
+                $state === '-5' => 'The volume is degraded: a disk is missing or has failed.',
                 $health === 'warning' => 'The volume is not in its normal state. It may be degraded, rebuilding or not mounted; look at it in Storage & Snapshots on the NAS.',
                 $room !== 'ok' => 'The volume is nearly full. New backups may fail.',
                 default => null,
             });
+            // The part carries the name given on the NAS; these stay translatable.
+            $name = $i < 8 ? 'Volume '.($i + 1) : 'Volume';
+            if ($running) {
+                $observation->metric($id.'.progress_percent', $name.' progress', $progress, 'percent', $id);
+            }
             if ($known) {
-                // The part carries the name given on the NAS; these stay translatable.
-                $name = $i < 8 ? 'Volume '.($i + 1) : 'Volume';
                 $observation->metric($id.'.used_bytes', $name.' used', $total - $free, 'bytes', $id);
                 $observation->metric($id.'.free_bytes', $name.' free', $free, 'bytes', $id);
                 $observation->metric($id.'.used_percent', $name.' use', $percent, 'percent', $id);

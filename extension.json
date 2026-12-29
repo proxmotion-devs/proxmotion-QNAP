@@ -2,7 +2,7 @@
     "format": 1,
     "id": "qnap-nas",
     "name": "QNAP NAS (QTS)",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "publisher": "proxmotion-devs",
     "api": "1.0",
     "namespace": "Proxmotion\\QnapNas",
@@ -12,8 +12,8 @@
     },
     "category": "storage",
     "notes": {
-        "en": "First version: system health, SMART state and temperature of the disks, state and space of the volumes, processor, memory, temperatures, fans, power supplies and network ports.",
-        "tr": "İlk sürüm: sistem sağlığı, disklerin SMART durumu ve sıcaklığı, birimlerin durumu ve alanı, işlemci, bellek, sıcaklıklar, fanlar, güç kaynakları ve ağ bağlantıları."
+        "en": "Storage pools, empty bays and the progress of a running rebuild. Disks and volumes that disappear are named for a week, and what a reading did not get is marked as old instead of left out. Volumes in a storage pool no longer show a warning while they are ready.",
+        "tr": "Depolama havuzları, boş yuvalar ve süren yeniden kurmanın ilerlemesi. Kaybolan diskler ve birimler bir hafta boyunca gösterilir; bir okumada alınamayan bölüm yok sayılmaz, eski diye işaretlenir. Depolama havuzundaki birimler hazırken artık uyarı göstermez."
     },
     "panel": ">=1.1.0 <2.0.0",
     "dependencies": {},
@@ -28,7 +28,9 @@
         "GET /cgi-bin/management/manaRequest.cgi?subfunc=sysinfo&hd=no&multicpu=1&sid=*",
         "GET /cgi-bin/management/manaRequest.cgi?subfunc=sysinfo&sysHealth=1&sid=*",
         "GET /cgi-bin/management/chartReq.cgi?chart_func=disk_usage&disk_select=all&include=all&sid=*",
-        "GET /cgi-bin/disk/qsmart.cgi?func=all_hd_data&sid=*"
+        "GET /cgi-bin/disk/qsmart.cgi?func=all_hd_data&sid=*",
+        "GET /cgi-bin/disk/disk_manage.cgi?func=extra_get&extra_pool_index=1&sid=*",
+        "GET /cgi-bin/disk/disk_manage.cgi?func=extra_get&Pool_Info=1&poolID=*&sid=*"
     ],
     "settings": [
         {
