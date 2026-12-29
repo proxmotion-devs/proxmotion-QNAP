@@ -1,0 +1,5 @@
+{
+    "POST /cgi-bin/authLogin.cgi": {
+        "body": "<html><!DOCTYPE html></html>"
+    }
+}

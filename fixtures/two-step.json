@@ -1,0 +1,8 @@
+{
+    "POST /cgi-bin/authLogin.cgi": {
+        "headers": {
+            "content-type": "text/xml"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<QDocRoot version=\"1.0\">\n<authPassed><![CDATA[0]]></authPassed>\n<need_2sv><![CDATA[1]]></need_2sv>\n</QDocRoot>"
+    }
+}
