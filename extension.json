@@ -2,7 +2,7 @@
     "format": 1,
     "id": "qnap-nas",
     "name": "QNAP NAS (QTS)",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "publisher": "proxmotion-devs",
     "api": "1.0",
     "namespace": "Proxmotion\\QnapNas",
@@ -12,8 +12,8 @@
     },
     "category": "storage",
     "notes": {
-        "en": "Storage pools, empty bays and the progress of a running rebuild. Disks and volumes that disappear are named for a week, and what a reading did not get is marked as old instead of left out. Volumes in a storage pool no longer show a warning while they are ready.",
-        "tr": "Depolama havuzları, boş yuvalar ve süren yeniden kurmanın ilerlemesi. Kaybolan diskler ve birimler bir hafta boyunca gösterilir; bir okumada alınamayan bölüm yok sayılmaz, eski diye işaretlenir. Depolama havuzundaki birimler hazırken artık uyarı göstermez."
+        "en": "Network ports now show the link speed separately from the highest speed the port supports. Gigabit and faster ports warn about links below 1000 Mbit/s. Older QTS versions show only the highest speed. The panel asks once more for approval to read the new network page.",
+        "tr": "Ağ portlarında bağlantı hızı ve portun desteklediği en yüksek hız artık ayrı ayrı gösterilir. Gigabit ve daha hızlı portlarda bağlantı hızı 1000 Mbit/sn'nin altındaysa uyarı verilir. Eski QTS sürümlerinde yalnızca en yüksek hız gösterilir. Panel, yeni ağ sayfasını okumak için bir kez daha onay ister."
     },
     "panel": ">=1.1.0 <2.0.0",
     "dependencies": {},
@@ -30,7 +30,8 @@
         "GET /cgi-bin/management/chartReq.cgi?chart_func=disk_usage&disk_select=all&include=all&sid=*",
         "GET /cgi-bin/disk/qsmart.cgi?func=all_hd_data&sid=*",
         "GET /cgi-bin/disk/disk_manage.cgi?func=extra_get&extra_pool_index=1&sid=*",
-        "GET /cgi-bin/disk/disk_manage.cgi?func=extra_get&Pool_Info=1&poolID=*&sid=*"
+        "GET /cgi-bin/disk/disk_manage.cgi?func=extra_get&Pool_Info=1&poolID=*&sid=*",
+        "GET /netmgr/api.fcgi/api/net/list/v2?sid=*"
     ],
     "settings": [
         {

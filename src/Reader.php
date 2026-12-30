@@ -6,10 +6,15 @@ namespace Proxmotion\QnapNas;
 
 use Proxmotion\Extension\Observation;
 
-/** What the answers of QTS mean. Whatever it does not say stays out, never 0. */
+/**
+ * What the answers of QTS mean. Whatever it does not say stays out, never 0.
+ *
+ * @phpstan-import-type Port from QtsClient
+ */
 final class Reader
 {
-    public static function system(Observation $observation, ?Xml $system, ?Xml $health): void
+    /** @param array<int, Port>|null $ports */
+    public static function system(Observation $observation, ?Xml $system, ?Xml $health, ?array $ports = null): void
     {
         $about = $system ?? $health;
         $root = $system?->child('func')?->child('ownContent')?->child('root');
@@ -31,10 +36,18 @@ final class Reader
                 default => null,
             });
         }
-        if ($root === null) {
-            return;
+        if ($root !== null) {
+            self::systemDetails($observation, $root);
         }
+        if ($ports !== null) {
+            self::ports($observation, $ports);
+        } elseif ($root !== null) {
+            self::sysinfoPorts($observation, $root);
+        }
+    }
 
+    private static function systemDetails(Observation $observation, Xml $root): void
+    {
         $uptime = [$root->number('uptime_day'), $root->number('uptime_hour'), $root->number('uptime_min'), $root->number('uptime_sec')];
         if (! in_array(null, $uptime, true)) {
             $observation->metric('system.uptime', 'Uptime', $uptime[0] * 86400 + $uptime[1] * 3600 + $uptime[2] * 60 + $uptime[3], 'seconds');
@@ -52,7 +65,6 @@ final class Reader
         self::temperature($observation, $root, 'sys', 'Sys');
         self::fans($observation, $root);
         self::powerSupplies($observation, $root);
-        self::ports($observation, $root);
     }
 
     public static function disks(Observation $observation, ?Xml $answer): void
@@ -245,7 +257,19 @@ final class Reader
         }
     }
 
-    private static function ports(Observation $observation, Xml $root): void
+    /** @param array<int, Port> $ports */
+    private static function ports(Observation $observation, array $ports): void
+    {
+        foreach ($ports as $i => $port) {
+            $slow = $port['speed'] > 0 && $port['speed'] < 1000 && $port['highest'] >= 1000;
+            $observation->component('network', 'port-'.$i, $port['label'], $slow ? 'warning' : 'ok', [
+                'Speed (Mbit/s)' => $port['speed'],
+                'Highest speed (Mbit/s)' => $port['highest'],
+            ], $slow ? 'The port is connected below 1000 Mbit/s although it can do more. Check the cable and the switch port.' : null);
+        }
+    }
+
+    private static function sysinfoPorts(Observation $observation, Xml $root): void
     {
         $count = min(32, (int) ($root->number('nic_cnt') ?? 0));
         for ($i = 1; $i <= $count; $i++) {
@@ -254,7 +278,7 @@ final class Reader
                 continue;
             }
             $observation->component('network', 'port-'.$i, $root->text('dname'.$i) ?? 'Network port '.$i, 'ok', array_filter([
-                'Speed (Mbit/s)' => $root->number('eth_max_speed'.$i),
+                'Highest speed (Mbit/s)' => $root->number('eth_max_speed'.$i),
             ], static fn (int|float|null $value): bool => $value !== null));
         }
     }

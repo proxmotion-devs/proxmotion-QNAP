@@ -8,16 +8,25 @@ use Proxmotion\Extension\AccessDenied;
 use Proxmotion\Extension\CollectFailed;
 use Proxmotion\Extension\Device;
 
-/** One session with the web interface of QTS, only for reading. */
+/**
+ * One session with the web interface of QTS, only for reading.
+ *
+ * @phpstan-type Port array{label: string, speed: int, highest: int}
+ */
 final class QtsClient
 {
+    private const int MAX_JSON_BYTES = 2_000_000;
+
+    private const int MAX_JSON_DEPTH = 32;
+
+    // Many small objects can exhaust the panel's 64 MB even in a short answer.
+    private const int MAX_JSON_CONTAINERS = 50_000;
+
     private ?string $sid = null;
 
     private int $succeeded = 0;
 
     private int $denied = 0;
-
-    private string $reason = 'No answer';
 
     private bool $incomplete = false;
 
@@ -68,15 +77,97 @@ final class QtsClient
      */
     public function read(string $part, string $target, string $holds, bool $optional = false): ?Xml
     {
-        $answer = $this->ask($target, $optional);
-        if ($answer !== null && $answer->child($holds) === null) {
+        $body = $this->get($part, '/cgi-bin/'.$target.'&sid='.$this->sid, $optional);
+        if ($body === null) {
+            return null;
+        }
+        $answer = Xml::parse($body);
+        if ($answer === null) {
+            return $this->without($part, 'No answer', $optional);
+        }
+        if ($answer->text('authPassed') === '0') {
+            return $this->without($part, 'Refused', $optional);
+        }
+        $this->succeeded++;
+        if ($answer->child($holds) === null) {
             $this->parts[$part] = 'Not in the answer';
 
             return null;
         }
-        $this->parts[$part] = $answer === null ? $this->reason : 'Read';
+        $this->parts[$part] = 'Read';
 
         return $answer;
+    }
+
+    /** @return array<int, Port>|null connected ports by physical position, or null for sysinfo fallback */
+    public function networkPorts(): ?array
+    {
+        $part = 'Network ports';
+        $body = $this->get($part, '/netmgr/api.fcgi/api/net/list/v2?sid='.$this->sid, optional: true);
+        if ($body === null) {
+            return null;
+        }
+        $ports = self::parsePorts($body);
+        if ($ports === null) {
+            return $this->without($part, 'Not in the answer', optional: true);
+        }
+        $this->succeeded++;
+        $this->parts[$part] = 'Read';
+
+        return $ports;
+    }
+
+    /** @return array<int, Port>|null */
+    private static function parsePorts(string $body): ?array
+    {
+        if (strlen($body) > self::MAX_JSON_BYTES || substr_count($body, '{') + substr_count($body, '[') > self::MAX_JSON_CONTAINERS) {
+            return null;
+        }
+        $answer = json_decode($body, false, self::MAX_JSON_DEPTH);
+        if (! is_array($answer->interface_list ?? null)) {
+            return null;
+        }
+        $ports = [];
+        $i = 0;
+        foreach ($answer->interface_list as $interface) {
+            if (! is_string($interface->type ?? null)) {
+                return null;
+            }
+            if ($interface->type !== 'physical') {
+                continue;
+            }
+            // An unplugged port still has a number. Virtual interfaces do not.
+            if (++$i > 32) {
+                break;
+            }
+            if (in_array($interface->status ?? null, ['0', 0], true)) {
+                continue;
+            }
+            if (! in_array($interface->status ?? null, ['1', 1], true)) {
+                return null;
+            }
+            $label = $interface->display_name ?? null;
+            $speed = self::speed($interface->speed ?? null, withUnit: true);
+            $highest = self::speed($interface->MaxSpeed ?? null);
+            if (! is_string($label) || trim($label) === '' || strlen($label) > 120 || $speed === null || $highest === null) {
+                return null;
+            }
+            $ports[$i] = ['label' => trim($label), 'speed' => $speed, 'highest' => $highest];
+        }
+
+        return $ports;
+    }
+
+    private static function speed(mixed $value, bool $withUnit = false): ?int
+    {
+        if (is_int($value) || is_float($value)) {
+            return $value >= 0 && $value < 1e18 ? (int) $value : null;
+        }
+        if (! is_string($value) || preg_match($withUnit ? '/^\d+/' : '/^\d+\z/', $value, $match) !== 1 || strlen($match[0]) > 18) {
+            return null;
+        }
+
+        return (int) $match[0];
     }
 
     /** @return array<string, string> */
@@ -85,35 +176,27 @@ final class QtsClient
         return $this->parts;
     }
 
-    private function ask(string $target, bool $optional): ?Xml
+    private function get(string $part, string $target, bool $optional): ?string
     {
         try {
-            $response = $this->device->get('/cgi-bin/'.$target.'&sid='.$this->sid);
+            $response = $this->device->get($target);
         } catch (AccessDenied) {
-            return $this->without('Refused', $optional);
+            return $this->without($part, 'Refused', $optional);
         } catch (CollectFailed) {
-            return $this->without('No answer', $optional);
+            return $this->without($part, 'No answer', $optional);
         }
         if ($response->status === 404) {
-            $this->reason = 'Not offered by this QTS';
+            $this->parts[$part] = 'Not offered by this QTS';
 
             return null;
         }
-        $answer = $response->ok() ? Xml::parse($response->body) : null;
-        if ($answer === null) {
-            return $this->without('No answer', $optional);
-        }
-        if ($answer->text('authPassed') === '0') {
-            return $this->without('Refused', $optional);
-        }
-        $this->succeeded++;
 
-        return $answer;
+        return $response->ok() ? $response->body : $this->without($part, 'No answer', $optional);
     }
 
-    private function without(string $reason, bool $optional): null
+    private function without(string $part, string $reason, bool $optional): null
     {
-        $this->reason = $reason;
+        $this->parts[$part] = $reason;
         $this->denied += $reason === 'Refused' ? 1 : 0;
         $this->incomplete = $this->incomplete || ! $optional;
 

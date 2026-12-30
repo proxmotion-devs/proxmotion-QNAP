@@ -200,7 +200,7 @@ function validateManifest(array $manifest, array &$failures): array
         'format' => 1,
         'id' => 'qnap-nas',
         'name' => 'QNAP NAS (QTS)',
-        'version' => '0.2.0',
+        'version' => '0.3.0',
         'publisher' => 'proxmotion-devs',
         'api' => '1.0',
         'namespace' => 'Proxmotion\\QnapNas',
@@ -258,8 +258,8 @@ function validateManifest(array $manifest, array &$failures): array
         if ($parsed['method'] !== 'GET' && $rawRule !== 'POST /cgi-bin/authLogin.cgi') {
             $failures[] = "extension.json must not allow {$parsed['method']} requests ({$rawRule}).";
         }
-        if (! str_starts_with($parsed['pattern'], '/cgi-bin/')) {
-            $failures[] = "extension.json request must stay under /cgi-bin/ ({$rawRule}).";
+        if (! str_starts_with($parsed['pattern'], '/cgi-bin/') && $rawRule !== 'GET /netmgr/api.fcgi/api/net/list/v2?sid=*') {
+            $failures[] = "Unexpected extension.json request outside /cgi-bin/ ({$rawRule}).";
         }
         $rules[] = $parsed;
     }
@@ -330,6 +330,7 @@ function verifyManifestRequestGate(array $rules, array &$failures): void
     $mustAllow = [
         ['POST', '/cgi-bin/authLogin.cgi'],
         ['GET', '/cgi-bin/disk/qsmart.cgi?func=all_hd_data&sid=abc123'],
+        ['GET', '/netmgr/api.fcgi/api/net/list/v2?sid=abc123'],
     ];
     foreach ($mustAllow as [$method, $path]) {
         if (! manifestAllows($rules, $method, $path)) {
@@ -344,6 +345,8 @@ function verifyManifestRequestGate(array $rules, array &$failures): void
         ['GET', '/cgi-bin/disk/qsmart.cgi?func=start_test&sid=abc123'],
         ['GET', '/cgi-bin/disk/disk_manage.cgi?func=create_pool&sid=abc123'],
         ['GET', '/cgi-bin/disk/disk_manage.cgi?func=extra_get&Pool_Info=1&poolID=1&sid=abc123&apply=1'],
+        ['GET', '/netmgr/api.fcgi/api/net/list/v2?sid=abc123&apply=1'],
+        ['POST', '/netmgr/api.fcgi/api/net/list/v2?sid=abc123'],
     ];
     foreach ($mustRefuse as [$method, $path]) {
         if (manifestAllows($rules, $method, $path)) {

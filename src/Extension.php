@@ -22,6 +22,7 @@ final class Extension implements DeviceExtension
             $disks = $client->read('Disks', 'disk/qsmart.cgi?func=all_hd_data', 'Disk_Info');
             $volumes = $client->read('Volumes', 'management/chartReq.cgi?chart_func=disk_usage&disk_select=all&include=all', 'volumeList');
             $pools = self::pools($client);
+            $ports = $client->networkPorts();
         } finally {
             $client->signOut();
         }
@@ -32,7 +33,7 @@ final class Extension implements DeviceExtension
         }
 
         $observation = new Observation;
-        Reader::system($observation, $system, $health);
+        Reader::system($observation, $system, $health, $ports);
         Reader::disks($observation, $disks);
         Reader::volumes($observation, $volumes, $device->settings['volume_warning_percent'] ?? null);
         Reader::pools($observation, $pools ?? []);
